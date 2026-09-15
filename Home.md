@@ -29,4 +29,4 @@
 
 기본으로 SmartThings의 종료/재시작/절전/최대절전 명령은 **5분 유예** 뒤 실행되며, 그동안 Windows 토스트·트레이·예약 탭·텔레그램에서 취소할 수 있습니다. 즉시 실행하고 싶으면 설정 탭의 "원격 명령 유예"를 "사용 안 함 (즉시 실행)"으로 바꾸세요. ([[원격 명령 유예와 예약]])
 
-<img src="https://raw.githubusercontent.com/Protomothis/smartthings-pc-control/main/docs/gui-settings.png" alt="설정 탭" width="49%"> <img src="https://raw.githubusercontent.com/Protomothis/smartthings-pc-control/main/docs/gui-notify.png" alt="알림 탭" width="49%">
+<img src="images/gui-settings.png" alt="설정 탭" width="49%"> <img src="images/gui-notify.png" alt="알림 탭" width="49%">

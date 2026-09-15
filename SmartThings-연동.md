@@ -61,7 +61,7 @@ curl http://192.168.1.20:5001/mysecret/lock        → Locking...
 
 PC가 꺼진 상태에서 켜는 것은 이 서비스가 아니라 **드라이버가 보내는 매직 패킷**이 합니다. 서비스는 준비 상태를 보여 줄 뿐이므로, 네트워크 탭에서 다음을 확인하세요.
 
-<img src="https://raw.githubusercontent.com/Protomothis/smartthings-pc-control/main/docs/gui-network.png" alt="네트워크 탭 — WoL 상태" width="60%">
+<img src="images/gui-network.png" alt="네트워크 탭 — WoL 상태" width="60%">
 
 | 표시 | 의미 |
 |---|---|
