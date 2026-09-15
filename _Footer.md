@@ -1,0 +1,1 @@
+[smartthings-pc-control 저장소](https://github.com/Protomothis/smartthings-pc-control) · [Releases](https://github.com/Protomothis/smartthings-pc-control/releases) · [Issues](https://github.com/Protomothis/smartthings-pc-control/issues)
