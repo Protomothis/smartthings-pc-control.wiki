@@ -131,6 +131,7 @@ IP별로 로그인 실패 **5회**가 쌓이면 **60초** 동안 `429 Too Many R
 | GET / POST | `/api/telegram/chats` | ✓ | POST만 ✓ | POST 선택 `{"bot_token":"…"}` | `{"status":"ok","chats":[{"chat_id","title","username","type"}]}` — 봇이 최근 받은 업데이트의 채팅(중복 제거, 처음 본 순서) |
 | GET | `/api/telegram/state` | ✓ | – | | `{"status":"ok","polling":true,"conflict":false}`. 다른 PC가 같은 봇 토큰으로 롱 폴링 중이면 `"conflict":true`와 감지 시각 `"since"`(RFC3339). 알림 탭의 409 경고가 이 값을 씁니다 — [[여러 PC 설정]] |
 | GET | `/api/st/hub` | ✓ | – | | `{"connected":true,"ip":"192.168.1.20","driver_version":"1.0.0","last_seen":RFC3339}`. 마지막 연락이 **10분**을 넘으면 `connected:false`. 네트워크 탭의 SmartThings 연결 상태가 이 값을 씁니다 |
+| POST | `/api/session/heartbeat` | ✓ | ✓ | `{"idle_seconds":120}` | `{"status":"ok"}`. **트레이 앱이 30초마다** 호출합니다. 서비스는 세션 0에 있어 사용자 유휴 시간을 직접 잴 수 없으므로, 사용자 세션의 앱이 `GetLastInputInfo` 값을 올려 줍니다. 마지막 값이 **90초** 이내일 때만 `/st/v1/status`의 `session.idle_seconds`에 실립니다(아니면 null). 400: `invalid JSON` / `idle_seconds out of range`(0 ~ 1년) |
 
 `/api/telegram/*`의 토큰은 항상 요청 **본문**으로만 받고 URL에는 넣지 않습니다.
 
