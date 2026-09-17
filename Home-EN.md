@@ -5,10 +5,10 @@
 | | |
 |---|---|
 | Runs as a **Windows service** | No user login needed, single exe, no runtime |
-| **8 commands** | `ping` `shutdown` `restart` `hibernate` `suspend` `forceshutdown` `lock` `turnscreenoff` over `http://<pc-ip>:5001/{secret}/{command}` |
+| **9 commands** | `ping` `shutdown` `restart` `hibernate` `suspend` `forceshutdown` `lock` `turnscreenoff` `turnscreenon` over `http://<pc-ip>:5001/{secret}/{command}` |
 | **Grace period** | Remote shutdown/restart/suspend/hibernate wait 10 s – 30 min (default 5 min) and can be cancelled from a Windows toast, the tray, the app or Telegram. `forceshutdown` and commands issued from the app are always immediate |
 | **Telegram notifications** | 21 events in 5 categories (remote commands, schedules, power/service, security, system), quiet hours with one digest, HTML-templated messages, bot token encrypted with DPAPI |
-| **Control from Telegram** | `/status` `/menu` `/lock` `/screenoff` `/sleep` `/hibernate` `/restart` `/shutdown [min]` `/cancel` `/now` `/mute` `/unmute` `/help`, inline buttons, allow-listed chat IDs only |
+| **Control from Telegram** | `/status` `/menu` `/lock` `/screenoff` `/screenon` `/sleep` `/hibernate` `/restart` `/shutdown [min]` `/cancel` `/now` `/mute` `/unmute` `/help`, inline buttons, allow-listed chat IDs only. Messages are headed with the PC name, and one bot serves one PC |
 | **Desktop app** | Settings / Commands / Schedule / Notifications / Network / Logs tabs, tray icon, Korean/English, dark/light |
 | **Signed auto-update** | Releases carry an ed25519-signed `update.json`; the app installs only what verifies, with SHA-256 checks, one UAC prompt and rollback |
 | **Optional browser WebUI** | Off by default; local/LAN access when enabled with a secret |
@@ -26,6 +26,8 @@
 1. Install the [PCControl Edge driver](https://github.com/toddaustin07/PCControl) on your hub and add a PC device.
 2. In the device settings enter the PC's IP address, port (5001) and the same secret. Add the MAC address shown on the app's Network tab if you want Wake-on-LAN.
 3. Test with `ping`. The service answers `OK`; wrong secrets get `401`.
+
+Since v1.1.0 there is also a **purpose-built Edge driver** ([[SmartThings Edge 드라이버]], Korean) that finds the PC over SSDP so only the secret is typed, and shows the real power state (sleeping / hibernated / waking / shutting down), the grace countdown with its origin, schedules and cancel, connection and Wake-on-LAN diagnostics and a screen on/off child device — the legacy `/{secret}/{command}` path is unchanged, so moving to it is optional; with more than one PC see [[여러 PC 설정]] (several PCs).
 
 ### Telegram (optional)
 
@@ -109,4 +111,4 @@ Requires CGO with MinGW-w64 gcc (Fyne). Pushing a `v*` tag builds, signs and pub
 
 ## Korean pages
 
-[[Home]] · [[설치와 첫 설정]] (install) · [[데스크톱 앱 가이드]] (app guide) · [[SmartThings 연동]] · [[원격 명령 유예와 예약]] (grace & schedules) · [[텔레그램 알림 설정]] (Telegram notifications) · [[텔레그램에서 PC 제어]] (control from Telegram) · [[알림 카테고리와 조용한 시간대]] (event catalogue & quiet hours) · [[자동 업데이트와 서명]] (signed updates) · [[설정 파일 레퍼런스]] (config reference) · [[CLI와 API 레퍼런스]] · [[보안]] (security) · [[문제 해결과 FAQ]] (troubleshooting) · [[아키텍처]] (architecture)
+[[Home]] · [[설치와 첫 설정]] (install) · [[데스크톱 앱 가이드]] (app guide) · [[SmartThings 연동]] · [[SmartThings Edge 드라이버]] (Edge driver) · [[여러 PC 설정]] (several PCs) · [[원격 명령 유예와 예약]] (grace & schedules) · [[텔레그램 알림 설정]] (Telegram notifications) · [[텔레그램에서 PC 제어]] (control from Telegram) · [[알림 카테고리와 조용한 시간대]] (event catalogue & quiet hours) · [[자동 업데이트와 서명]] (signed updates) · [[설정 파일 레퍼런스]] (config reference) · [[CLI와 API 레퍼런스]] · [[보안]] (security) · [[문제 해결과 FAQ]] (troubleshooting) · [[아키텍처]] (architecture)
