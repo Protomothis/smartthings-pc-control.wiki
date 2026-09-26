@@ -27,7 +27,7 @@
 2. In the device settings enter the PC's IP address, port (5001) and the same secret. Add the MAC address shown on the app's Network tab if you want Wake-on-LAN.
 3. Test with `ping`. The service answers `OK`; wrong secrets get `401`.
 
-Since v1.1.0 there is also a **purpose-built Edge driver** ([[SmartThings Edge 드라이버]], Korean) that finds the PC over SSDP so only the secret is typed, and shows the real power state (sleeping / hibernated / waking / shutting down), the grace countdown with its origin, schedules and cancel, connection and Wake-on-LAN diagnostics, and screen on/off in its command list — the legacy `/{secret}/{command}` path is unchanged, so moving to it is optional; with more than one PC see [[여러 PC 설정]] (several PCs).
+There is also a **purpose-built Edge driver** ([[SmartThings Edge 드라이버]], Korean), installed from the **Protomothis** channel (<https://bestow-regional.api.smartthings.com/invite/Kr2zNWYgpp2A>). It finds the PC over SSDP — with the PC on and PC Control running, *Add device → Scan nearby* is the only way to add it — so only the secret is typed, and shows the real power state (sleeping / hibernated / waking / shutting down), the grace countdown with its origin, schedules and cancel, connection and Wake-on-LAN diagnostics, and screen on/off in its command list — the legacy `/{secret}/{command}` path is unchanged, so moving to it is optional; with more than one PC see [[여러 PC 설정]] (several PCs).
 
 ### Telegram (optional)
 

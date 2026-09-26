@@ -63,7 +63,7 @@ v1.1.0에서 추가되었습니다. [[SmartThings Edge 드라이버]]가 쓰는 
 
 | 메서드 | 경로 | 인증 | 요청 | 응답 |
 |---|---|:--:|---|---|
-| GET | `/st/v1/status` | ✓ | | 전체 상태 한 덩어리 — `protocol`, `service_version`, `machine_id`, `hostname`, `power`, `uptime_seconds`, `last_shutdown_clean`, `secret_set`, `grace{enabled,seconds}`, `schedule{active,command,origin,remaining_seconds,execute_at}`, `last_command`, `update{available,latest}`, `wol{ready,adapters[{name,mac,wol_enabled,wol_capable}]}`, `display`, `session{exposed,locked,idle_seconds,user}`. 예약이 없으면 `schedule`은 `{"active":false}`, 실행한 명령이 없으면 `last_command`는 `null`. `session`은 `smartthings.expose_session`을 켠 경우에만 값이 채워집니다 |
+| GET | `/st/v1/status` | ✓ | | 전체 상태 한 덩어리 — `protocol`, `service_version`, `machine_id`, `hostname`, `power`, `uptime_seconds`, `last_shutdown_clean`, `secret_set`, `grace{enabled,seconds}`, `schedule{active,command,origin,remaining_seconds,execute_at}`, `last_command`, `update{available,latest}`, `wol{ready,selected{name,mac,ip,wol_enabled,wol_capable,source},adapters[{name,mac,ip,wol_enabled,wol_capable,selected}]}`(v1.1.1: `selected`가 서비스가 고른 WoL 어댑터이고 `ready`도 그 어댑터 기준입니다), `display`, `session{exposed,locked,idle_seconds,user}`. 예약이 없으면 `schedule`은 `{"active":false}`, 실행한 명령이 없으면 `last_command`는 `null`. `session`은 `smartthings.expose_session`을 켠 경우에만 값이 채워집니다 |
 | POST | `/st/v1/command` | ✓ | `{"command":"shutdown","mode":"default","minutes":0}` | `{"accepted":true,"executed":false,"schedule":{…}}`. `command`는 레거시 경로와 같은 9종(`shutdown` `forceshutdown` `restart` `hibernate` `suspend` `lock` `turnscreenoff` `turnscreenon` `ping`), `mode`는 `default`/`immediate`/`grace`, `minutes`는 0~1440(0보다 크면 예약, 출처 `smartthings`). 400: `invalid JSON` / `unknown command` / `unknown mode` / `minutes must be between 0 and 1440` |
 | DELETE | `/st/v1/schedule` | ✓ | | `{"cancelled":true}` 또는 예약이 없으면 `{"cancelled":false}` |
 | POST | `/st/v1/subscribe` | ✓ | `{"callback":"http://192.168.1.20:41234/pc/evt","ttl_seconds":600,"driver_version":"1.0.0"}` | `{"id":"sub-1","expires_at":RFC3339}`. **콜백 호스트는 요청 출처 IP와 같아야** 하고 사설 대역이어야 합니다(아니면 `400`). TTL 60~3600초 |
@@ -86,7 +86,7 @@ v1.1.0에서 추가되었습니다. [[SmartThings Edge 드라이버]]가 쓰는 
 - 구독은 메모리에만 있습니다. 서비스를 재시작하면 드라이버가 폴링 실패를 감지하고 다시 구독합니다.
 - 알림 카테고리 필터와 조용한 시간대는 여기에 적용되지 않습니다(장치 상태이지 알림이 아니므로). `display.changed`·`session.*`는 텔레그램에는 가지 않습니다.
 
-**SSDP** — `239.255.255.250:1900`의 `M-SEARCH` 중 `ST: urn:smartthings-pc-control:device:pc:1`(또는 `ssdp:all`)에 응답합니다. `LOCATION`은 요청을 받은 인터페이스의 주소로 만들고, `USN`은 `uuid:<machine_id>::urn:smartthings-pc-control:device:pc:1`입니다. `smartthings.discovery`가 `false`면 응답하지 않습니다.
+**SSDP** — `239.255.255.250:1900`의 `M-SEARCH` 중 `ST: urn:smartthings-pc-control:device:pc:1`(또는 `ssdp:all`)에 응답합니다. `LOCATION`은 요청을 받은 인터페이스의 주소로 만들고, `USN`은 `uuid:<machine_id>::urn:smartthings-pc-control:device:pc:1`입니다. 응답기는 **서비스가 도는 동안 항상 켜져 있습니다**(v1.1.1에서 `smartthings.discovery` 설정이 없어졌습니다). 마지막으로 응답한 M-SEARCH의 출처 IP와 시각은 앱 네트워크 탭의 **검색 상태**에 표시됩니다.
 
 ## 4. WebUI / 로컬 API (포트 5002)
 
@@ -158,7 +158,7 @@ Invoke-RestMethod -Uri http://127.0.0.1:5002/api/config -Method Post -WebSession
 | 포트 | 용도 | 바인드 | 방화벽 규칙 |
 |---|---|---|---|
 | `port` (5001) | SmartThings 명령 (`/{secret}/{command}`) + Edge 드라이버 API (`/st/v1/*`) | 모든 인터페이스 | "SmartThings PC Control" (설치 시) |
-| UDP 1900 | SSDP 자동 검색 응답 | 모든 인터페이스 | "SmartThings PC Control SSDP" (설치 시, 그리고 `smartthings.discovery`가 켜져 있으면 서비스 시작마다 확인) |
+| UDP 1900 | SSDP 자동 검색 응답 | 모든 인터페이스 | "SmartThings PC Control SSDP" (설치 시, 그리고 서비스가 시작할 때마다 조건 없이 확인·복구) |
 | `port`+1 (5002) | 앱 · WebUI · API | 127.0.0.1 (기본) / 모든 인터페이스(`webui_remote`) | "SmartThings PC Control WebUI" (`webui_remote` 시 서비스가 관리) |
 
 데스크톱 앱은 서비스와 **127.0.0.1:5002**로 통신합니다. `port`를 5001 이외로 바꾸면 API 포트도 함께 바뀌므로, 앱이 서비스를 찾지 못할 수 있습니다 — [[문제 해결과 FAQ]] 참고.
