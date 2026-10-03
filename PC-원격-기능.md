@@ -72,6 +72,8 @@ SmartThings나 텔레그램에서 보낸 문구를 PC 화면에 **Windows 알림
 
 ## 실행 중 앱 감지 (감시 목록, 옵트인)
 
+<img src="images/phone-watch-card.png" alt="SmartThings 앱의 감시 목록 카드" width="50%">
+
 공유 탭 → **실행 중 앱 감지**(`activity.enabled`, 기본 끔)를 켜고 **감시 목록**에 프로그램을 넣습니다.
 
 - 최대 **5개**, **감시 1–5** 칸에 하나씩. **번호가 작을수록 우선**합니다(빈 칸이 있어도 됩니다).
