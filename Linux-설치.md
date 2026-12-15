@@ -91,7 +91,7 @@ BIOS와 랜카드 둘 다에서 켜야 합니다.
   ```
   Proxmox에서는 `vmbr0`가 아니라 그 뒤의 실제 랜카드입니다. systemd-networkd는 `.link` 파일의 `WakeOnLan=magic`, NetworkManager는 연결의 Wake-on-LAN 설정을 쓰세요.
 
-`smartthings-pc-control status`의 `WoL:` 줄이 `ready`면 준비된 것입니다.
+`smartthings-pc-control status`의 `WoL:` 줄이 `ready`면 준비된 것입니다. `state unknown`이면 ethtool이 없거나 상태를 읽을 권한이 없는 것입니다(`apt install ethtool`; `--user` 설치는 읽지 못해 늘 모름으로 보입니다).
 
 ### Proxmox 호스트 팁
 

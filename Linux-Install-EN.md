@@ -93,7 +93,7 @@ It has to be on in both the BIOS and the network card.
   ```
   On Proxmox this is the physical NIC behind `vmbr0`, not `vmbr0` itself. With systemd-networkd use `WakeOnLan=magic` in a `.link` file; with NetworkManager, the connection's Wake-on-LAN setting.
 
-When the `WoL:` line of `smartthings-pc-control status` says `ready`, it is set up.
+When the `WoL:` line of `smartthings-pc-control status` says `ready`, it is set up. `state unknown` means ethtool is missing or may not read the setting (`apt install ethtool`; a `--user` install cannot read it, so it always shows unknown).
 
 ### Proxmox host tips
 

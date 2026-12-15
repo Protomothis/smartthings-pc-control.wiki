@@ -4,6 +4,31 @@
 
 Almost every diagnosis starts in the app's **Logs tab** (or `service.log` next to the exe). It helps to skim the last section, "Reading the logs", first.
 
+## Frequently asked questions
+
+### Windows Defender removed the app
+
+It's a false positive. Releases aren't code-signed yet, so right after a new version Defender sometimes flags it with a name ending in `!ml` (a machine-learning guess), such as `Program:Script/Wacapew.A!ml`.
+
+1. In **Windows Security → Virus & threat protection → Manage settings → Add or remove exclusions**, add the install folder as a **Folder** exclusion: `C:\Program Files\SmartThings PC Control` for the installer, or the folder of your exe.
+2. Run the installer from [Releases](https://github.com/Protomothis/smartthings-pc-control/releases/latest) again. Your settings (`config.json`) stay.
+3. Tell us the detection name and version in an [issue](https://github.com/Protomothis/smartthings-pc-control/issues), and we'll submit that version to Microsoft as a false positive.
+
+If the file didn't come from GitHub Releases, delete it instead of excluding it.
+
+### Screen on doesn't work on my laptop
+
+It is a modern standby (S0) laptop: `powercfg /a` lists `Standby (S0 Low Power Idle)`. On these, turning the screen off soon enters Windows standby, which wakes only on real keyboard or mouse input or the power button. Since v1.2.7 a remote Screen off uses Windows' own display timer (set to one second for a moment, then put back once the display is off). A display turned off that way does not lead into standby, so music and the network keep going and Screen on works. Plugged in, it stays awake until the screen is on again; on battery it holds for the sleep timeout plus about 5 minutes, then sleeps as before.
+
+### Volume or notification commands say the tray app is not running
+
+If you quit the tray from its menu, it is not started again until you next sign in. Open the app from the Start menu. These commands also don't work while nobody is signed in.
+
+### Crash records and reporting a problem
+
+- If something quits unexpectedly, turn on **Settings → Service Settings → Advanced → Debug mode**; the next crash leaves a record in a `crash\` folder.
+- To report a problem, use **Settings → Report a problem** on the home screen. It gathers PC info and logs with personal details masked and opens a GitHub issue, or saves a zip you can attach elsewhere.
+
 ## 1. After upgrading to v1.2.0
 
 | What changed | What to do |
