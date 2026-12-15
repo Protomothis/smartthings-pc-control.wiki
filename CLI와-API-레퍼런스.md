@@ -1,3 +1,5 @@
+> **한국어** · [English](CLI-and-API-Reference-EN)
+
 exe 하나가 서비스, 데스크톱 앱, 설치 도구를 모두 맡습니다. 네트워크로는 TCP **5001**(`port`, SmartThings용 `/st/v1` API), TCP **5002**(`port`+1, 앱·WebUI용 로컬 API), UDP **1900**(자동 검색)을 씁니다. 계약의 정본은 저장소의 `docs/design/edge-driver.md` · `docs/design/media-notify.md`와 golden 파일 `testdata/st-v1/`입니다.
 
 ## 1. 하위 명령
@@ -144,3 +146,18 @@ Invoke-RestMethod http://127.0.0.1:5002/api/command -Method Post -WebSession $s 
 | TCP `port`+1 (5002) | 앱 · WebUI · 로컬 API | 127.0.0.1 (기본) / 모든 인터페이스(`webui_remote`) | "SmartThings PC Control WebUI" (`webui_remote`일 때만) |
 
 `port`를 바꾸면 로컬 API 포트도 함께 바뀝니다. 서비스를 재시작하면 앱은 새 포트로 다시 붙습니다.
+
+## 5. Linux 명령
+
+Linux 서버의 `smartthings-pc-control`은 같은 `/st/v1` API와 WebUI(포트+1)를 쓰고, 하위 명령은 다릅니다.
+
+| 명령 | 권한 | 동작 |
+|---|---|---|
+| `run` | – | 서비스 본체(systemd가 실행) |
+| `setup [옵션]` | root | 시크릿 · WebUI 원격 접속 · 텔레그램 · 사용률. 옵션 없이 실행하면 대화형. `--secret`, `--generate-secret`, `--remote-webui[=false]`, `--telegram-token`(`-`는 지움), `--telegram-chat-id`, `--telegram-control[=false]`, `--port`, `--telemetry on\|off` |
+| `status` | (설정을 다 보려면 root) | 서비스 응답, 설정, Wake-on-LAN 상태 |
+| `open` | – | 이 컴퓨터의 브라우저로 WebUI 열기(앱 메뉴 항목) |
+| `update [--check\|--pre\|--version vX.Y.Z\|--force]` | root(`--check` 제외) | 서명을 확인하고 새 릴리스 설치 · 재시작. `--check`는 새 버전이 있으면 종료 코드 10 |
+| `version` | – | 버전 출력 |
+
+설치 · 설정 순서는 [[Linux 설치]].
